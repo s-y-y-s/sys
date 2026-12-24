@@ -1,0 +1,1 @@
+-- No seed accounts or posts. All user content is created through the authenticated application.

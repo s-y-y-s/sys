@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.campus.findit.mapper.UserMapper">
+  <select id="findByUsername" resultType="edu.campus.findit.entity.AppUser">SELECT id,username,password,display_name FROM app_user WHERE username=#{username}</select>
+  <select id="findById" resultType="edu.campus.findit.entity.AppUser">SELECT id,username,password,display_name FROM app_user WHERE id=#{id}</select>
+  <insert id="insert" useGeneratedKeys="true" keyProperty="id">INSERT INTO app_user(username,password,display_name) VALUES(#{username},#{password},#{displayName})</insert>
+</mapper>

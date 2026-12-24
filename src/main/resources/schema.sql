@@ -1,0 +1,53 @@
+CREATE TABLE IF NOT EXISTS app_user (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(40) NOT NULL UNIQUE,
+  password VARCHAR(100) NOT NULL,
+  display_name VARCHAR(60) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS find_post (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT NOT NULL,
+  post_type VARCHAR(10) NOT NULL,
+  title VARCHAR(80) NOT NULL,
+  category VARCHAR(30) NOT NULL,
+  color VARCHAR(30) NOT NULL,
+  location VARCHAR(80) NOT NULL,
+  event_date DATE NOT NULL,
+  description VARCHAR(500),
+  contact VARCHAR(100) NOT NULL,
+  status VARCHAR(16) NOT NULL DEFAULT 'OPEN',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_post_user FOREIGN KEY (user_id) REFERENCES app_user(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_find_type_date ON find_post(post_type,status,event_date);
+CREATE TABLE IF NOT EXISTS app_session (
+  token_hash CHAR(64) PRIMARY KEY,
+  user_id BIGINT NOT NULL,
+  expires_at TIMESTAMP NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY(user_id) REFERENCES app_user(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS chat_conversation (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  post_id BIGINT NOT NULL,
+  visitor_user_id BIGINT NOT NULL,
+  owner_user_id BIGINT NOT NULL,
+  post_title VARCHAR(80) NOT NULL,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY(post_id) REFERENCES find_post(id) ON DELETE CASCADE,
+  FOREIGN KEY(visitor_user_id) REFERENCES app_user(id) ON DELETE CASCADE,
+  FOREIGN KEY(owner_user_id) REFERENCES app_user(id) ON DELETE CASCADE,
+  CONSTRAINT uq_chat_post_visitor UNIQUE(post_id,visitor_user_id)
+);
+CREATE TABLE IF NOT EXISTS chat_message (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  conversation_id BIGINT NOT NULL,
+  sender_user_id BIGINT NOT NULL,
+  content VARCHAR(1000) NOT NULL,
+  is_read BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY(conversation_id) REFERENCES chat_conversation(id) ON DELETE CASCADE,
+  FOREIGN KEY(sender_user_id) REFERENCES app_user(id) ON DELETE CASCADE
+);

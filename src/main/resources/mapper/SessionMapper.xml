@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.campus.findit.mapper.SessionMapper">
+  <insert id="insert">INSERT INTO app_session(token_hash,user_id,expires_at) VALUES(#{tokenHash},#{userId},#{expiresAt})</insert>
+  <select id="findUserId" resultType="java.lang.Long">SELECT user_id FROM app_session WHERE token_hash=#{tokenHash} AND expires_at&gt;CURRENT_TIMESTAMP</select>
+  <delete id="delete">DELETE FROM app_session WHERE token_hash=#{tokenHash}</delete>
+</mapper>
