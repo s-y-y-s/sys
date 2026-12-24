@@ -8,3 +8,5 @@ data/
 .env
 .env.*
 !.env.example
+docs/screenshots/*.png
+docs/local-submission-readme-with-screenshots.md
