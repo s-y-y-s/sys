@@ -4,13 +4,13 @@
 
 ## 一、基本信息与开发模式申报
 
-| 项目 | 内容                        |
-|---|---------------------------|
-| 姓名 | **石玉顺**                   |
-| 学号 | **241411040089**          |
-| 作品名称 | 校园寻物系统                    |
-| 开发模式申报 | **轨道 B：AI 辅助开发**          |
-| Git 仓库地址 | **请填写实际创建并可访问的 Git 仓库地址** |
+| 项目       | 内容                                 |
+| -------- | ---------------------------------- |
+| 姓名       | **石玉顺**                            |
+| 学号       | **241411040089**                   |
+| 作品名称     | 校园寻物系统                             |
+| 开发模式申报   | **轨道 B：AI 辅助开发**                   |
+| Git 仓库地址 | https://github.com/s-y-y-s/sys.git |
 
 开发模式按实际开发过程申报。此项目在 AI 辅助下编写和整理，提交前请由作者核对实现并熟悉核心代码。
 
@@ -38,14 +38,14 @@ flowchart LR
 
 ## 三、技术架构与目录结构
 
-| 层次 | 技术 | 职责 |
-|---|---|---|
-| 前端 | HTML、CSS、原生 JavaScript、Fetch API | 登录/注册、信息广场、发布表单、匹配详情、私聊界面和状态刷新 |
-| Web 接口 | Spring Boot 3.3.5、Spring MVC | JSON REST 接口、请求校验和异常响应 |
-| 业务层 | Java 17、Bean Validation、BCrypt | 用户认证、令牌校验、帖子操作、匹配评分、会话与消息权限 |
-| 数据访问 | MyBatis 3.0.3 | Mapper 接口及 XML SQL 映射 |
-| 数据库 | MySQL（本机验证服务版本 9.7.0） | 持久化账号、帖子、登录会话、聊天会话和消息 |
-| 构建 | Maven 3.9.9 | 依赖解析、编译和运行 |
+| 层次     | 技术                               | 职责                             |
+| ------ | -------------------------------- | ------------------------------ |
+| 前端     | HTML、CSS、原生 JavaScript、Fetch API | 登录/注册、信息广场、发布表单、匹配详情、私聊界面和状态刷新 |
+| Web 接口 | Spring Boot 3.3.5、Spring MVC     | JSON REST 接口、请求校验和异常响应         |
+| 业务层    | Java 17、Bean Validation、BCrypt   | 用户认证、令牌校验、帖子操作、匹配评分、会话与消息权限    |
+| 数据访问   | MyBatis 3.0.3                    | Mapper 接口及 XML SQL 映射          |
+| 数据库    | MySQL（本机验证服务版本 9.7.0）            | 持久化账号、帖子、登录会话、聊天会话和消息          |
+| 构建     | Maven 3.9.9                      | 依赖解析、编译和运行                     |
 
 本项目的前端直接由 Spring Boot 提供，**不需要 Node.js**。本机 Node.js 24.16.0 仅用于 JavaScript 语法检查；不参与应用启动。
 
@@ -98,13 +98,13 @@ sequenceDiagram
 
 ### 关键表
 
-| 表 | 主要字段 | 用途与约束 |
-|---|---|---|
-| `app_user` | `id`、`username`、`password`、`display_name` | 账号唯一；密码保存 BCrypt 哈希 |
-| `find_post` | `user_id`、`post_type`、`title`、`category`、`color`、`location`、`event_date`、`contact`、`status` | 遗失/拾获信息；外键关联发布者；列表 SQL 不选取联系方式 |
-| `app_session` | `token_hash`、`user_id`、`expires_at` | 服务端会话；令牌哈希为主键并关联账号 |
-| `chat_conversation` | `post_id`、`visitor_user_id`、`owner_user_id`、`post_title` | 帖子关联的一对一会话；`(post_id, visitor_user_id)` 唯一 |
-| `chat_message` | `conversation_id`、`sender_user_id`、`content`、`is_read` | 持久化消息及已读状态；外键级联删除会话消息 |
+| 表                   | 主要字段                                                                                        | 用途与约束                                      |
+| ------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| `app_user`          | `id`、`username`、`password`、`display_name`                                                   | 账号唯一；密码保存 BCrypt 哈希                        |
+| `find_post`         | `user_id`、`post_type`、`title`、`category`、`color`、`location`、`event_date`、`contact`、`status` | 遗失/拾获信息；外键关联发布者；列表 SQL 不选取联系方式             |
+| `app_session`       | `token_hash`、`user_id`、`expires_at`                                                         | 服务端会话；令牌哈希为主键并关联账号                         |
+| `chat_conversation` | `post_id`、`visitor_user_id`、`owner_user_id`、`post_title`                                    | 帖子关联的一对一会话；`(post_id, visitor_user_id)` 唯一 |
+| `chat_message`      | `conversation_id`、`sender_user_id`、`content`、`is_read`                                      | 持久化消息及已读状态；外键级联删除会话消息                      |
 
 ### Controller、Service 与 Mapper 职责
 
@@ -193,6 +193,7 @@ SELECT COUNT(*) FROM chat_message;
 页面展示与具体帖子关联的一对一会话。会话双方可以读取和发送消息，消息与已读状态保存在数据库。
 
 完整配图和逐图说明保存在本地 `docs/local-submission-readme-with-screenshots.md`；该文件及截图按当前要求不加入公开仓库。
+
 ## 当前验证记录
 
 - `mvn clean test` 编译成功（项目当前无单元测试源文件）。
