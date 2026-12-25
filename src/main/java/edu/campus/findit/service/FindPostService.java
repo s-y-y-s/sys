@@ -10,9 +10,11 @@ import org.springframework.stereotype.Service;
 public class FindPostService {
     private final FindPostMapper mapper;
     public FindPostService(FindPostMapper mapper){this.mapper=mapper;}
-    public List<FindPost> list(String type,String category,String status,Long userId){return mapper.findAll(type,category,status,userId);}
+    public List<FindPost> list(String type,String category,String status,Long userId,String campus,String building,java.time.LocalDate dateFrom,java.time.LocalDate dateTo){return mapper.findAll(type,category,status,userId,campus,building,dateFrom,dateTo);}
+    public List<java.util.Map<String,String>> filterOptions(){return mapper.filterOptions();}
     public FindPost create(FindPost post){post.setStatus("OPEN");mapper.insert(post);return post;}
     public FindPost find(Long id){return mapper.findById(id);}
+    public FindPost findForOwner(Long id,Long userId){return mapper.findByIdForOwner(id,userId);}
     public boolean update(FindPost post){return mapper.update(post)>0;}
     public boolean setStatus(Long id,Long userId,String status){return mapper.updateStatus(id,userId,status)>0;}
     public boolean delete(Long id,Long userId){return mapper.delete(id,userId)>0;}
@@ -20,7 +22,7 @@ public class FindPostService {
     public List<Map<String,Object>> matches(FindPost source){
         if(source==null || !"OPEN".equals(source.getStatus()))return List.of();
         String opposite="LOST".equals(source.getPostType())?"FOUND":"LOST";
-        List<FindPost> candidates=mapper.findAll(opposite,null,"OPEN",null);
+        List<FindPost> candidates=mapper.findAll(opposite,null,"OPEN",null,null,null,null,null);
         List<Map<String,Object>> ranked=new ArrayList<>();
         for(FindPost candidate:candidates){
             int score=0;List<String> reasons=new ArrayList<>();

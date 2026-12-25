@@ -2,22 +2,28 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="edu.campus.findit.mapper.FindPostMapper">
   <select id="findAll" resultType="edu.campus.findit.entity.FindPost">
-    SELECT p.id,p.user_id,p.post_type,p.title,p.category,p.color,p.location,p.event_date,p.description,p.status,p.created_at,u.display_name AS publisher_name
+    SELECT p.id,p.user_id,p.post_type,p.title,p.category,p.color,p.campus,p.building,p.location,p.event_date,p.description,p.photo_path,p.status,p.created_at,u.display_name AS publisher_name
     FROM find_post p JOIN app_user u ON u.id=p.user_id
     <where>
       <if test="type != null and type != ''">AND p.post_type=#{type}</if>
       <if test="category != null and category != ''">AND p.category=#{category}</if>
       <if test="status != null and status != ''">AND p.status=#{status}</if>
       <if test="userId != null">AND p.user_id=#{userId}</if>
+      <if test="campus != null and campus != ''">AND p.campus=#{campus}</if>
+      <if test="building != null and building != ''">AND p.building=#{building}</if>
+      <if test="dateFrom != null">AND p.event_date &gt;= #{dateFrom}</if>
+      <if test="dateTo != null">AND p.event_date &lt;= #{dateTo}</if>
     </where>
     ORDER BY CASE p.status WHEN 'OPEN' THEN 0 ELSE 1 END,p.event_date DESC,p.created_at DESC
   </select>
-  <select id="findById" resultType="edu.campus.findit.entity.FindPost">SELECT p.id,p.user_id,p.post_type,p.title,p.category,p.color,p.location,p.event_date,p.description,p.contact,p.status,p.created_at,u.display_name AS publisher_name FROM find_post p JOIN app_user u ON u.id=p.user_id WHERE p.id=#{id}</select>
+  <select id="filterOptions" resultType="map">SELECT DISTINCT campus,building FROM find_post WHERE campus IS NOT NULL AND building IS NOT NULL ORDER BY campus,building</select>
+  <select id="findById" resultType="edu.campus.findit.entity.FindPost">SELECT p.id,p.user_id,p.post_type,p.title,p.category,p.color,p.campus,p.building,p.location,p.event_date,p.description,p.photo_path,p.contact,p.status,p.created_at,u.display_name AS publisher_name FROM find_post p JOIN app_user u ON u.id=p.user_id WHERE p.id=#{id}</select>
+  <select id="findByIdForOwner" resultType="edu.campus.findit.entity.FindPost">SELECT p.id,p.user_id,p.post_type,p.title,p.category,p.color,p.campus,p.building,p.location,p.event_date,p.description,p.photo_path,p.contact,p.status,p.created_at,u.display_name AS publisher_name FROM find_post p JOIN app_user u ON u.id=p.user_id WHERE p.id=#{id} AND p.user_id=#{userId}</select>
   <insert id="insert" useGeneratedKeys="true" keyProperty="id">
-    INSERT INTO find_post(user_id,post_type,title,category,color,location,event_date,description,contact,status)
-    VALUES(#{userId},#{postType},#{title},#{category},#{color},#{location},#{eventDate},#{description},#{contact},'OPEN')
+    INSERT INTO find_post(user_id,post_type,title,category,color,campus,building,location,event_date,description,photo_path,contact,status)
+    VALUES(#{userId},#{postType},#{title},#{category},#{color},#{campus},#{building},#{location},#{eventDate},#{description},#{photoPath},#{contact},'OPEN')
   </insert>
-  <update id="update">UPDATE find_post SET post_type=#{postType},title=#{title},category=#{category},color=#{color},location=#{location},event_date=#{eventDate},description=#{description},contact=#{contact} WHERE id=#{id} AND user_id=#{userId} AND status='OPEN'</update>
+  <update id="update">UPDATE find_post SET post_type=#{postType},title=#{title},category=#{category},color=#{color},campus=#{campus},building=#{building},location=#{location},event_date=#{eventDate},description=#{description},photo_path=#{photoPath},contact=#{contact} WHERE id=#{id} AND user_id=#{userId} AND status='OPEN'</update>
   <update id="updateStatus">UPDATE find_post SET status=#{status} WHERE id=#{id} AND user_id=#{userId}</update>
   <delete id="delete">DELETE FROM find_post WHERE id=#{id} AND user_id=#{userId}</delete>
 </mapper>
